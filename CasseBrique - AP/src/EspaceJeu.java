@@ -74,13 +74,13 @@ class EspaceJeu extends JPanel implements Runnable, MouseListener,
     if(action != null) {
       while(action.isAlive());
     }
-    // MODIFICATION: Reset des vies au début de chaque partie
+    
     vie = 3;
     boules.clear();
     Boule bouleInitiale = new Boule();
     bouleInitiale.setRayon(4);
     boules.add(bouleInitiale);
-    barre.setMiLargeur(25);  // AJOUT: Reset de la largeur de la barre
+    barre.setMiLargeur(25);  
     bonusEnChute.clear();
 
     // Création du mur de brique
@@ -350,7 +350,6 @@ class EspaceJeu extends JPanel implements Runnable, MouseListener,
   }
 
 
-  // MODIFICATION: Gestion améliorée des effets avec timers de 30 secondes
   public void modifJeu(int action) {
     switch (action) {
       case NORME :
@@ -360,7 +359,7 @@ class EspaceJeu extends JPanel implements Runnable, MouseListener,
           boule.setRayon(4);
         }
         barre.setMiLargeur(25);  
-        // Arrêter tous les timers
+
         if (timerRapide != null) timerRapide.stop();
         if (timerGrosseBoule != null) timerGrosseBoule.stop();
         if (timerPetiteBarre != null) timerPetiteBarre.stop();
@@ -373,7 +372,7 @@ class EspaceJeu extends JPanel implements Runnable, MouseListener,
         // Accélération du traitement
         delai = (int)(DELAI/2);
         tempsEffetRapide = System.currentTimeMillis();
-        // Timer 30 secondes pour annuler
+
         if (timerRapide != null) timerRapide.stop();
         timerRapide = new javax.swing.Timer(30000, e -> {
           delai = DELAI;
@@ -387,7 +386,7 @@ class EspaceJeu extends JPanel implements Runnable, MouseListener,
         // Rétrécissement de la barre
         barre.setMiLargeur(12);
         tempsEffetPetiteBarre = System.currentTimeMillis();
-        // Timer 30 secondes pour annuler
+
         if (timerPetiteBarre != null) timerPetiteBarre.stop();
         timerPetiteBarre = new javax.swing.Timer(30000, e -> {
           barre.setMiLargeur(25);
@@ -402,7 +401,7 @@ class EspaceJeu extends JPanel implements Runnable, MouseListener,
           boule.setRayon(8);
         }
         tempsEffetGrosseBoule = System.currentTimeMillis();
-        // Timer 30 secondes pour annuler
+
         if (timerGrosseBoule != null) timerGrosseBoule.stop();
         timerGrosseBoule = new javax.swing.Timer(30000, e -> {
           for (Boule boule : boules) {
@@ -418,11 +417,11 @@ class EspaceJeu extends JPanel implements Runnable, MouseListener,
         if (!boules.isEmpty()) {
           ArrayList<Boule> nouvellesBoules = new ArrayList<>();
           for (Boule boule : boules) {
-            // Créer une nouvelle boule avec les mêmes propriétés
+
             Boule nouvelleBoule = new Boule();
             nouvelleBoule.place(boule.getX(), boule.getY());
             nouvelleBoule.setRayon(boule.getRayon());
-            // Donner un angle différent à la nouvelle boule
+
             nouvelleBoule.angleDep((int)(Math.random()*120)+30);
             nouvellesBoules.add(nouvelleBoule);
           }
@@ -460,39 +459,32 @@ class EspaceJeu extends JPanel implements Runnable, MouseListener,
       bonus.dessine(comp2D);
     }
 
-    // MODIFICATION: Dessin amélioré du compteur de vies avec des coeurs
+    // Dessin des vies restantes
     comp2D.setColor(Color.RED);
     for (int i = 0; i < vie; i++) {
-      // Dessiner un coeur simple pour chaque vie
       int x = 15 + i * 25;
       int y = getHeight() - 40;
       
-      // Utilisation d'un gradient pour un meilleur effet visuel
       GradientPaint gradient = new GradientPaint(
               x, y, new Color(255, 120, 120),  // Rouge clair
               x, y + 14, new Color(200, 0, 0)  // Rouge foncé
       );
       comp2D.setPaint(gradient);
       
-      // Les deux parties rondes du coeur
       comp2D.fillOval(x, y, 10, 9);
       comp2D.fillOval(x + 7, y, 10, 9);
       
-      // La partie triangulaire du coeur
       int[] xPoints = {x + 1, x + 16, x + 8};
       int[] yPoints = {y + 7, y + 7, y + 16};
       comp2D.fillPolygon(xPoints, yPoints, 3);
       
-      // Petit reflet pour donner du relief
       comp2D.setColor(new Color(255, 255, 255, 150));
       comp2D.fillOval(x + 2, y + 1, 3, 2);
       comp2D.fillOval(x + 9, y + 1, 3, 2);
 
-      // Remettre la couleur normale pour la suite
       comp2D.setColor(Color.RED);
     }
 
-    // AJOUT: Affichage d'un indicateur quand la barre est rétrécie
     if (barre.getMiLargeur() < 25) {
       comp2D.setColor(Color.CYAN);
       comp2D.setFont(new Font("Arial", Font.BOLD, 12));
@@ -504,14 +496,13 @@ class EspaceJeu extends JPanel implements Runnable, MouseListener,
     comp2D.drawString("Niveau: " + (mur != null ? mur.getNiveauActuel() : 1), 10, 20);
     comp2D.drawString("Boules: " + boules.size(), 120, 20);
     
-    // Affichage des timers d'effets actifs
     int yOffset = 40;
     comp2D.setFont(new Font("Arial", Font.PLAIN, 12));
     
     if (tempsEffetRapide > 0) {
       long tempsRestant = 30 - (System.currentTimeMillis() - tempsEffetRapide) / 1000;
       if (tempsRestant > 0) {
-        comp2D.setColor(Color.YELLOW);
+        comp2D.setColor(Color.RED);
         comp2D.drawString("Vitesse rapide: " + tempsRestant + "s", 10, yOffset);
         yOffset += 15;
       }
@@ -520,7 +511,7 @@ class EspaceJeu extends JPanel implements Runnable, MouseListener,
     if (tempsEffetGrosseBoule > 0) {
       long tempsRestant = 30 - (System.currentTimeMillis() - tempsEffetGrosseBoule) / 1000;
       if (tempsRestant > 0) {
-        comp2D.setColor(Color.MAGENTA);
+        comp2D.setColor(Color.RED);
         comp2D.drawString("Grosse boule: " + tempsRestant + "s", 10, yOffset);
         yOffset += 15;
       }
@@ -529,7 +520,7 @@ class EspaceJeu extends JPanel implements Runnable, MouseListener,
     if (tempsEffetPetiteBarre > 0) {
       long tempsRestant = 30 - (System.currentTimeMillis() - tempsEffetPetiteBarre) / 1000;
       if (tempsRestant > 0) {
-        comp2D.setColor(Color.CYAN);
+        comp2D.setColor(Color.RED);
         comp2D.drawString("Barre rétrécie: " + tempsRestant + "s", 10, yOffset);
       }
     }

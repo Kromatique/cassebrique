@@ -1,4 +1,3 @@
-//package cassebriques;
 
 import java.awt.*;
 
@@ -17,7 +16,7 @@ class Bonus {
     this.vitesse = 2;
     this.actif = true;
     
-    // Couleur selon le type de bonus
+    // Couleur pour chaque bonus
     switch (typeBonus) {
       case 1: // NORME
         couleur = Color.PINK;
@@ -75,8 +74,6 @@ class Bonus {
       motif.setColor(couleur);
       motif.fillRect(x, y, largeur, hauteur);
       
-
-      // Petit symbole au centre selon le type
       motif.setColor(Color.BLACK);
       motif.setFont(new Font("Arial", Font.BOLD, 8));
       String symbole = "";
